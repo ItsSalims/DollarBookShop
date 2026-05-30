@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FaceMatch — Facial Similarity Checker</title>
+  <meta name="description" content="Compare two photos and get a facial similarity percentage. Runs entirely in your browser." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🤝‍🧑</text></svg>" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>🧑‍🤝‍🧑 FaceMatch</h1>
+      <p class="tagline">Upload two photos and see how similar the two faces look.</p>
+    </header>
+
+    <!-- Loading models -->
+    <div id="loader" class="loader">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loaderText">Loading the face-recognition models… (first load can take a moment)</p>
+    </div>
+
+    <!-- Main UI (hidden until models are ready) -->
+    <section id="app-ui" class="hidden">
+      <div class="cards">
+        <label class="card" for="fileA">
+          <input type="file" id="fileA" accept="image/*" hidden />
+          <div class="preview" id="previewA">
+            <span class="placeholder">＋<br />Photo 1</span>
+          </div>
+          <span class="card-status" id="statusA"></span>
+        </label>
+
+        <label class="card" for="fileB">
+          <input type="file" id="fileB" accept="image/*" hidden />
+          <div class="preview" id="previewB">
+            <span class="placeholder">＋<br />Photo 2</span>
+          </div>
+          <span class="card-status" id="statusB"></span>
+        </label>
+      </div>
+
+      <button id="compareBtn" class="compare-btn" disabled>Compare faces</button>
+
+      <!-- Result -->
+      <div id="result" class="result hidden">
+        <div class="meter">
+          <svg viewBox="0 0 120 120" class="meter-ring">
+            <circle class="meter-bg" cx="60" cy="60" r="52" />
+            <circle id="meterArc" class="meter-arc" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="meter-value"><span id="percentValue">0</span><small>%</small></div>
+        </div>
+        <p id="verdict" class="verdict"></p>
+      </div>
+
+      <p id="errorBox" class="error hidden"></p>
+    </section>
+
+    <!-- Disclaimer: always visible -->
+    <footer class="disclaimer">
+      <strong>⚠️ Important — please read</strong>
+      <p>
+        This tool measures how <em>visually similar</em> two faces look to an AI model.
+        It is <strong>not</strong> a medical, genetic, or DNA test and <strong>cannot</strong>
+        determine whether two people are biologically related. Unrelated people can look
+        alike, and relatives can look very different. For any real question about family
+        relationship, use a certified DNA testing service. Results here are for fun and
+        informational purposes only.
+      </p>
+      <p class="privacy">🔒 Your photos never leave your device — all processing happens locally in your browser.</p>
+    </footer>
+  </main>
+
+  <!-- face-api.js (maintained fork) -->
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
